@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Backlog Slayer - Add Game</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f8f9fa; color: #333; }
+        nav { background-color: #212529; padding: 15px; border-radius: 5px; margin-bottom: 30px; }
+        nav a { color: #fff; margin-right: 20px; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #0d6efd; }
+        form { background-color: #fff; padding: 30px; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        .btn-submit { background-color: #0d6efd; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; }
+        .btn-submit:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/">[Home]</a>
+        <a href="/backlog">[View Backlog]</a>
+        <a href="/backlog/add" style="text-decoration: underline; color: #0d6efd;">[Add Game]</a>
+    </nav>
+
+    <h1>Add New Backlog Target</h1>
+
+    <form action="/backlog/add" method="POST">
+        <div class="form-group">
+            <label for="title">Game Title</label>
+            <input type="text" id="title" name="title" placeholder="Enter Game Title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="platform">Platform</label>
+            <select id="platform" name="platform" required>
+                <option value="" disabled selected>Select Platform</option>
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Nintendo Switch">Nintendo Switch</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" name="genre" placeholder="e.g. RPG, Action, Horror" required>
+        </div>
+
+        <button type="submit" class="btn-submit">[ Add to Collection ]</button>
+    </form>
+
+</body>
+</html>

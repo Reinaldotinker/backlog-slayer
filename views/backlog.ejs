@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Backlog Slayer - View Backlog</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f8f9fa; color: #333; }
+        nav { background-color: #212529; padding: 15px; border-radius: 5px; margin-bottom: 30px; }
+        nav a { color: #fff; margin-right: 20px; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #0d6efd; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 5px; overflow: hidden; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        th { background-color: #e9ecef; font-weight: bold; }
+        tr:hover { background-color: #f1f3f5; }
+        .btn-delete { color: #dc3545; text-decoration: none; font-weight: bold; padding: 5px 10px; border: 1px solid #dc3545; border-radius: 4px; }
+        .btn-delete:hover { background-color: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/">[Home]</a>
+        <a href="/backlog" style="text-decoration: underline; color: #0d6efd;">[View Backlog]</a>
+        <a href="/backlog/add">[Add Game]</a>
+    </nav>
+
+    <h1>Your Unplayed Collection</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Game Title</th>
+                <th>Platform</th>
+                <th>Genre</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (games.length === 0) { %>
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #6c757d;">Your backlog is entirely clear! Time to buy more sales? 🎮</td>
+                </tr>
+            <% } else { %>
+                <% games.forEach((game, index) => { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <td><strong><%= game.title %></strong></td>
+                        <td><%= game.platform %></td>
+                        <td><%= game.genre %></td>
+                        <td>
+                            <a href="/backlog/delete/<%= game.id %>" class="btn-delete">[Mark Completed]</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } %>
+        </tbody>
+    </table>
+
+</body>
+</html>

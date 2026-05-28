@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Backlog Slayer - Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f8f9fa; color: #333; text-align: center; }
+        nav { background-color: #212529; padding: 15px; border-radius: 5px; margin-bottom: 30px; text-align: left; }
+        nav a { color: #fff; margin-right: 20px; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #0d6efd; margin-top: 10px; }
+        .slay-zone { background-color: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); max-width: 600px; margin: 0 auto; border: 2px dashed #0d6efd; }
+        .btn-slay { background-color: #dc3545; color: white; border: none; padding: 15px 32px; font-size: 18px; border-radius: 5px; cursor: pointer; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; transition: transform 0.1s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .btn-slay:hover { background-color: #bb2d3b; transform: scale(1.02); }
+        .btn-slay:active { transform: scale(0.98); }
+        .result-box { margin: 25px 0; padding: 20px; background-color: #e2f0fe; border-radius: 5px; border-left: 5px solid #0d6efd; }
+        .game-title { font-size: 24px; color: #198754; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" style="text-decoration: underline; color: #0d6efd;">[Home]</a>
+        <a href="/backlog">[View Backlog]</a>
+        <a href="/backlog/add">[Add Game]</a>
+    </nav>
+
+    <h1>CONQUER YOUR CHOICES!</h1>
+    <p style="color: #6c757d; font-size: 16px; margin-bottom: 30px;">Stop scrolling your library. Let the machine decide.</p>
+
+    <div class="slay-zone">
+        <% if (randomGame === null) { %>
+            <p style="font-size: 18px; margin-bottom: 25px; color: #495057;">
+                Click the button below to choose your next adventure...
+            </p>
+        <% } else { %>
+            <div class="result-box">
+                <p style="margin: 0; text-transform: uppercase; font-size: 12px; font-weight: bold; color: #0d6efd;">Your Next Target:</p>
+                <div class="game-title">⚔️ <%= randomGame.title %> ⚔️</div>
+                <p style="margin: 5px 0 0 0; color: #495057;"><strong>Platform:</strong> <%= randomGame.platform %> | <strong>Genre:</strong> <%= randomGame.genre %></p>
+            </div>
+        <% } %>
+
+        <form action="/slay" method="POST">
+            <button type="submit" class="btn-slay">[ Slay Indecision! ]</button>
+        </form>
+    </div>
+
+</body>
+</html>
